@@ -13,3 +13,6 @@ outputs
 .DS_Store
 .quarto
 .positai
+# project-specific scripts that use non-public data
+globalscript_manuscript.R
+run.txt

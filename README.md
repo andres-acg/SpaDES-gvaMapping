@@ -6,9 +6,11 @@ This repository does not contain any analysis code itself: `globalscript.R` sets
 
 ## This example: caribou lichen biomass in the Southern NWT and Wek'èezhìı regions
 
-The configuration in this script is one worked example of using gvaMapping. It maps mean caribou lichen (*Cladonia* spp.) biomass per land cover class from field plot data and land cover products covering the Southern NWT and Wek'èezhìı boreal caribou range planning regions, Northwest Territories, as part of a backcasting/forecasting workflow for lichen biomass and caribou habitat developed for Andres Caseiro Guilhem's PhD thesis (Université Laval) — producing the first predictive map of caribou lichen biomass for northwestern North America.
+The configuration in this script is one worked example of using gvaMapping. It maps mean caribou lichen (*Cladonia* spp.) biomass per land cover class from field plot data and land cover products covering the Southern NWT and Wek'èezhìı boreal caribou range planning regions, Northwest Territories, as part of a backcasting/forecasting workflow for lichen biomass and caribou habitat developed for Andres Caseiro Guilhem's PhD thesis (Université Laval) — producing, to our knowledge, the first predictive map of caribou lichen biomass for northwestern North America.
 
 This script's `land_cover_paths` use two of the four land cover products from the manuscript's own analysis (see "About gvaMapping" below): LCC10 and NTEMS. Because gvaMapping only needs a set of land cover rasters and matching parameters, it can equally be pointed at forecasted/projected land cover products to explore lichen biomass and caribou habitat under future climate and forest-change scenarios.
+
+**This public example does not reproduce the values in the manuscript.** It uses one plot dataset and two land cover products, whereas the manuscript uses five datasets and four products. Its purpose is to show that the module works from start to finish with data anyone can download.
 
 ## How to use gvaMapping
 
@@ -75,7 +77,7 @@ If you'd rather not set `land_cover_paths` (and `study_area_path`) explicitly, l
 
 ## Plot data
 
-This project's own analysis draws on several field plot datasets (`dataset_list`, referred to as `dataset1`–`dataset5` in `gvaMapping/R/preprocessing.R`). Their accessibility varies — some are private field data, others are hosted on repositories with their own access terms — but only one, dataset1 (Deninu Kųę́ First Nation et al. 2026), is public, via Zenodo ([doi:10.5281/zenodo.20054559](https://doi.org/10.5281/zenodo.20054559)).
+This project's own analysis draws on several field plot datasets (`dataset_list`, referred to as `dataset1`–`dataset5` in `gvaMapping/R/preprocessing.R`). Their accessibility varies. This script downloads one of them automatically: dataset1 (Deninu Kųę́ First Nation et al. 2026), from Zenodo ([doi:10.5281/zenodo.20054559](https://doi.org/10.5281/zenodo.20054559)). The Baltzer et al. (2021) data are also public, on Dryad ([doi:10.5061/dryad.t1g1jwt15](https://doi.org/10.5061/dryad.t1g1jwt15)); see the Data availability statement of the manuscript for the others.
 
 The `dataset_list` block in the script supports either of two ways to supply a dataset:
 
@@ -86,7 +88,7 @@ By default, `raw_dataset1` is set to dataset1's own public Zenodo link, `preproc
 
 ## Outputs
 
-The module writes its results (the class-mean GVA table, GVA maps, an ensemble map and cross-validation map when more than one land cover product is supplied, and diagnostic plots) to disk rather than returning them as in-memory objects — see the `outputs` folder inside the project directory (`projLocation/SpaDES-gvaMapping/outputs/gvaMapping/` by default) after a run, and `gvaMapping`'s own [README, "Outputs"](https://github.com/andres-acg/gvaMapping#outputs) for what each file is.
+The module writes its results (the class-mean GVA table, GVA maps, within-class standard deviation maps, an ensemble map and a between-product coefficient of variation map when more than one land cover product is supplied, and plots) to disk rather than returning them as in-memory objects — see the `outputs` folder inside the project directory (`projLocation/SpaDES-gvaMapping/outputs/gvaMapping/` by default) after a run, and `gvaMapping`'s own [README, "Outputs"](https://github.com/andres-acg/gvaMapping#outputs) for what each file is. The accuracy (SMAPE) of the map of each land cover product and of its null model is in `cross_validation_results/original_cv_summary.csv`, and that of the ensemble in `cross_validation_results/ensemble_smape_averaged.csv`.
 
 ## Related
 

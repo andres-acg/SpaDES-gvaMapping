@@ -1,5 +1,5 @@
 # ============================================================
-# INSTRUTIONS
+# INSTRUCTIONS
 # ============================================================
 
 ## Before running this script:
@@ -250,10 +250,19 @@ out <- setupProject(
       # ------------------------------------------------------------
       # Cross-validation
       # ------------------------------------------------------------
-      ## Number of folds for k-fold cross-validation (used for both the
-      ## per-land-cover-product GVA raster CV and, when more than one land
-      ## cover product is supplied, the ensemble map CV).
-      n_folds = 10,
+      ## Repeated calibration/validation splits (Monte Carlo cross-validation):
+      ## in each repetition, calibration_fraction of the plots is used to compute
+      ## the class means, and the remaining plots to compute the SMAPE of the map
+      ## of each land cover product and of a null model (one weighted mean for
+      ## the whole study area).
+      n_folds              = 10,    # number of repetitions
+      calibration_fraction = 0.7,   # 70 % calibration / 30 % validation
+
+      # ------------------------------------------------------------
+      # Ensemble and uncertainty maps
+      # ------------------------------------------------------------
+      ensemble_min_weight     = 0.10,   # products below 10 % relative weight are dropped
+      compute_within_class_sd = TRUE,   # one within-class SD map per product
 
       # ------------------------------------------------------------
       # Seed for reproducibility
@@ -273,11 +282,20 @@ out2 <- SpaDES.core::simInitAndSpades2(out)
 # INSPECT/PLOT RESULTS
 # ============================================================
 
-## The module writes its results (class-mean GVA table, GVA maps, an
-## ensemble map and cross-validation map when more than one land cover
-## product is supplied, and diagnostic plots) to disk rather than returning
-## them as in-memory objects. Find them under:
+## The module writes its results (class-mean GVA table, GVA maps, within-class
+## SD maps, an ensemble map and a between-product CV map when more than one land
+## cover product is supplied, and plots) to disk rather than returning them as
+## in-memory objects. Find them under:
 ##   <projLocation>/SpaDES-gvaMapping/outputs/gvaMapping
 ## e.g. ~/Projects/SpaDES-gvaMapping/outputs/gvaMapping by default -- adjust
 ## for whatever projLocation and project name you set above. See
 ## gvaMapping's own README, "Outputs", for what each file is.
+##
+## Accuracy (SMAPE) of each map and of its null model:
+cv_dir <- file.path(projLocation, "SpaDES-gvaMapping", "outputs", "gvaMapping",
+                    "cross_validation_results")
+print(read.csv(file.path(cv_dir, "original_cv_summary.csv")))      # each land cover product
+print(read.csv(file.path(cv_dir, "ensemble_smape_averaged.csv")))  # ensemble map
+## NOTE: these values differ from those in the manuscript, because this public
+## example uses one plot dataset and two land cover products (the manuscript
+## uses five datasets and four products).

@@ -1,5 +1,5 @@
 # ============================================================
-# INSTRUTIONS
+# INSTRUCTIONS
 # ============================================================
 
 ## Before running this script:
@@ -185,9 +185,12 @@ out <- setupProject(
           "230" = "230-Mixed.*"
         )
       ),
-      # Number of folds for k-fold cross-validation (per-product GVA raster
-      # CV, and the ensemble map CV when more than one product is supplied)
+      # Repeated calibration/validation splits (Monte Carlo cross-validation)
       n_folds = 10,
+      calibration_fraction = 0.7,
+      # Ensemble and within-class SD maps
+      ensemble_min_weight = 0.10,
+      compute_within_class_sd = TRUE,
       # Seed for reproducibility
       seed = 81
     )
@@ -203,7 +206,14 @@ out2 <- SpaDES.core::simInitAndSpades2(out)
 # INSPECT/PLOT RESULTS
 # ============================================================
 
-## Outputs (class-mean GVA table, GVA maps, ensemble/CV maps, plots) are
+## Outputs (class-mean GVA table, GVA maps, SD, ensemble and CV maps, plots) are
 ## written to disk, not returned as in-memory objects. Find them under:
 ##   <projLocation>/SpaDES-gvaMapping/outputs/gvaMapping
 ## e.g. ~/Projects/SpaDES-gvaMapping/outputs/gvaMapping by default.
+##
+## Accuracy (SMAPE) of each map and of its null model (these values differ from
+## those in the manuscript, which uses five datasets and four products):
+cv_dir <- file.path(projLocation, "SpaDES-gvaMapping", "outputs", "gvaMapping",
+                    "cross_validation_results")
+print(read.csv(file.path(cv_dir, "original_cv_summary.csv")))      # each land cover product
+print(read.csv(file.path(cv_dir, "ensemble_smape_averaged.csv")))  # ensemble map
